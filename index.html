@@ -175,4 +175,189 @@ let menus = [
 const colors = [
     "#ff6b6b",
     "#4ecdc4",
-   
+    "#ffd166",
+    "#06d6a0",
+    "#118ab2",
+    "#9b5de5",
+    "#f3722c",
+    "#43aa8b",
+    "#577590",
+    "#f94144"
+];
+
+const canvas =
+document.getElementById("wheel");
+
+const ctx =
+canvas.getContext("2d");
+
+let rotation = 0;
+let spinning = false;
+
+function drawWheel(){
+
+    const center = 250;
+    const radius = 250;
+
+    ctx.clearRect(0,0,500,500);
+
+    const slice =
+        (Math.PI * 2) / menus.length;
+
+    menus.forEach((menu,index)=>{
+
+        const start =
+            (index * slice) - Math.PI/2;
+
+        const end =
+            start + slice;
+
+        ctx.beginPath();
+        ctx.moveTo(center,center);
+
+        ctx.arc(
+            center,
+            center,
+            radius,
+            start,
+            end
+        );
+
+        ctx.fillStyle =
+            colors[index % colors.length];
+
+        ctx.fill();
+
+        ctx.save();
+
+        ctx.translate(center,center);
+
+        ctx.rotate(start + slice/2);
+
+        ctx.fillStyle="white";
+        ctx.font="bold 18px sans-serif";
+        ctx.textAlign="right";
+
+        ctx.fillText(
+            menu,
+            radius - 20,
+            5
+        );
+
+        ctx.restore();
+
+    });
+
+}
+
+function renderMenus(){
+
+    const list =
+    document.getElementById("menuList");
+
+    list.innerHTML = "";
+
+    menus.forEach((menu,index)=>{
+
+        const item =
+        document.createElement("div");
+
+        item.className =
+        "menu-item";
+
+        item.innerHTML =
+        `${menu}
+        <button onclick="removeMenu(${index})">×</button>`;
+
+        list.appendChild(item);
+
+    });
+
+}
+
+function addMenu(){
+
+    const input =
+    document.getElementById("menuInput");
+
+    const value =
+    input.value.trim();
+
+    if(!value) return;
+
+    menus.push(value);
+
+    input.value="";
+
+    drawWheel();
+    renderMenus();
+
+}
+
+function removeMenu(index){
+
+    if(menus.length <= 2){
+
+        alert(
+        "최소 2개의 메뉴가 필요합니다."
+        );
+
+        return;
+    }
+
+    menus.splice(index,1);
+
+    drawWheel();
+    renderMenus();
+
+}
+
+function spinWheel(){
+
+    if(spinning) return;
+
+    spinning = true;
+
+    const randomSpin =
+        360 * 6 +
+        Math.random() * 360;
+
+    rotation += randomSpin;
+
+    canvas.style.transform =
+        `rotate(${rotation}deg)`;
+
+    setTimeout(()=>{
+
+        const sectorAngle =
+            360 / menus.length;
+
+        const normalized =
+            ((rotation % 360) + 360) % 360;
+
+        const pointerAngle =
+            (360 - normalized) % 360;
+
+        const selectedIndex =
+            Math.floor(
+                pointerAngle /
+                sectorAngle
+            ) % menus.length;
+
+        document.getElementById("result")
+        .innerHTML =
+        `🎉 오늘 저녁은<br>${menus[selectedIndex]}`;
+
+        spinning = false;
+
+    },5000);
+
+}
+
+drawWheel();
+renderMenus();
+
+</script>
+
+</body>
+</html>
