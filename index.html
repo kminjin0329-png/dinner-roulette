@@ -60,4 +60,119 @@ h1{
     border-radius:10px;
     cursor:pointer;
     font-size:18px;
-    margin-top:20
+    margin-top:20px;
+}
+
+.spin-btn:hover{
+    background:#005fa8;
+}
+
+#result{
+    margin-top:20px;
+    font-size:28px;
+    font-weight:bold;
+    color:#333;
+}
+
+.manage{
+    margin-top:30px;
+}
+
+input{
+    padding:10px;
+    width:220px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+.add-btn{
+    padding:10px 15px;
+    border:none;
+    background:#28a745;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.menu-list{
+    margin-top:20px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+}
+
+.menu-item{
+    background:#f1f5f9;
+    padding:8px 12px;
+    border-radius:20px;
+}
+
+.menu-item button{
+    margin-left:5px;
+    border:none;
+    background:#dc3545;
+    color:white;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🍽 오늘 저녁 뭐 먹지?</h1>
+
+<div class="arrow"></div>
+
+<canvas id="wheel" width="500" height="500"></canvas>
+
+<br>
+
+<button class="spin-btn" onclick="spinWheel()">
+룰렛 돌리기
+</button>
+
+<div id="result">
+메뉴를 선택하세요
+</div>
+
+<div class="manage">
+
+<h3>메뉴 관리</h3>
+
+<input
+id="menuInput"
+type="text"
+placeholder="메뉴 입력">
+
+<button class="add-btn" onclick="addMenu()">
+추가
+</button>
+
+<div id="menuList" class="menu-list"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let menus = [
+    "피자",
+    "치킨",
+    "마라탕",
+    "탕수육",
+    "햄버거",
+    "샌드위치",
+    "초밥"
+];
+
+const colors = [
+    "#ff6b6b",
+    "#4ecdc4",
+   
